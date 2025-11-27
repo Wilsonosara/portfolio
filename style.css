@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #050c1a;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+    perspective: 1200px;
+    --mouseX: 0;
+    --mouseY: 0;
+}
+
+/* Animated Cosmic Gradient Blobs */
+.blob {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(110px) saturate(150%);
+    animation: breathe 8s infinite ease-in-out, pulseColor 10s infinite linear;
+    z-index: -10;
+    mix-blend-mode: screen;
+}
+
+.blob1 {
+    top: -50px; left: -80px;
+    background: #ff00c8;
+}
+.blob2 {
+    top: 60%; left: 70%;
+    background: #00eaff;
+    animation-delay: 2s;
+}
+.blob3 {
+    top: 30%; left: 30%;
+    background: #6bff00;
+    animation-delay: 4s;
+}
+
+@keyframes breathe {
+    0%,100% { transform: scale(1) translateY(0px); }
+    50% { transform: scale(1.4) translateY(-60px); }
+}
+@keyframes pulseColor {
+    0% { filter: hue-rotate(0deg) blur(110px); }
+    100% { filter: hue-rotate(360deg) blur(110px); }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    transform: translateZ(40px);
+}
+
+.glow {
+    font-size: 3.5rem;
+    color: white;
+    text-shadow: 0 0 20px #ff00c8, 0 0 40px #00eaff, 0 0 70px #ffffff50;
+}
+
+/* Glass Cards */
+.card {
+    background: rgba(255,255,255,0.10);
+    margin: 50px auto;
+    width: 85%;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px) saturate(200%);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 40px rgba(255,255,255,0.05);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease-out;
+}
+
+.card:hover {
+    transform: rotateY(calc(var(--mouseX) * 0.05deg)) rotateX(calc(var(--mouseY) * 0.05deg)) scale(1.03);
+}
+
+/* Orbit Section */
+.orbit-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.orbit {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 40px auto;
+    border-radius: 50%;
+    animation: spin 15s linear infinite;
+}
+
+.center-sphere {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ff00c8, #00f2ff);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+}
+
+.orbit-item {
+    position: absolute;
+    background: #ffffff20;
+    backdrop-filter: blur(5px);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #fff;
+    transform-origin: 150px;
+    animation: orbitItem 6s linear infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+}
+
+@keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes orbitItem {
+    0%,100% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+    50% { transform: rotate(180deg) translateX(150px) rotate(-180deg); }
+}
+
+/* Adjust visibility if background blobs cover items */
+.blob {
+    z-index: -1 !important;
+}
+
+
+/* Magnetic Buttons */
+button {
+    background: linear-gradient(135deg, #00eaff, #ff00c8);
+    padding: 12px 20px;
+    border: none;
+    color: white;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Floating Particle Effect */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, #ffffff20 2px, transparent 2px),
+        radial-gradient(circle, #ffffff15 1.5px, transparent 2px);
+    background-size: 180px 180px, 120px 120px;
+    animation: stars 20s linear infinite;
+    pointer-events: none;
+    z-index: -5;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-400px); }
+}
+/* Beautiful Neon Footer */
+.footer {
+    background: rgba(255,255,255,0.05);
+    margin-top: 60px;
+    padding: 50px 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.footer-content h3 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px #00eaff;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.social {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    transition: 0.3s ease;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+/* Individual Social Glow Effects */
+.social.fb:hover {
+    background: #1877f2;
+    box-shadow: 0 0 20px #1877f2;
+    transform: scale(1.15);
+}
+
+.social.ig:hover {
+    background: linear-gradient(45deg, #fd1d1d, #fcb045, #833ab4);
+    box-shadow: 0 0 25px #ff2a7f;
+    transform: scale(1.15);
+}
+
+.social.ln:hover {
+    background: #0a66c2;
+    box-shadow: 0 0 20px #0a66c2;
+    transform: scale(1.15);
+}
+
+.social.wa:hover {
+    background: #25d366;
+    box-shadow: 0 0 20px #25d366;
+    transform: scale(1.15);
+}
+
+.copy {
+    opacity: 0.7;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+#scrollTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff00c8, #00eaff);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 999;
+    box-shadow: 0 0 20px #ff00c880;
+}
+
+#scrollTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#scrollTopBtn:hover {
+    transform: scale(1.15);
+}
+
+/* Toggle Button */
+#themeToggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+#themeToggle:hover {
+    transform: scale(1.15);
+}
+
+/* Light Theme Rules */
+body.lightMode {
+    background: #f7f7f7;
+    color: #222;
+}
+
+body.lightMode header .glow {
+    text-shadow: none;
+    color: #222;
+}
+
+body.lightMode .card {
+    background: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.1);
+}
+
+body.lightMode #themeToggle i {
+    color: #222;
+}
+
+.footer-waves {
+    width: 100%;
+    height: 90px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, #ff00c8, #00eaff, #6bff00);
+    filter: blur(30px);
+    opacity: 0.4;
+    animation: waveMove 6s infinite linear alternate;
+    z-index: -1;
+}
+
+@keyframes waveMove {
+    0% { transform: translateX(-30px) scaleX(1); }
+    100% { transform: translateX(30px) scaleX(1.3); }
+}
+
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.experience-item h3 {
+    font-size: 1.3rem;
+    color: #00eaff;
+    margin-bottom: 5px;
+}
+
+.experience-item span {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.experience-item p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+.testimonials-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.testimonial {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.testimonial h4 {
+    text-align: right;
+    font-weight: 600;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+#hobbies ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 1rem;
+}
